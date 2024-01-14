@@ -9,6 +9,7 @@ import me.reidj.pluginhelper.command.CommandExecutor
 import me.reidj.pluginhelper.command.CommandManager
 import me.reidj.pluginhelper.config.MessageConfigurationManager
 import me.reidj.pluginhelper.plugin
+import org.bukkit.Bukkit
 import org.bukkit.entity.Player
 import org.bukkit.plugin.java.JavaPlugin
 import java.util.*
@@ -37,17 +38,12 @@ class App : JavaPlugin() {
             EntityDeathHandler(),
             ConnectionHandler()
         )
-
-        CommandManager.regCommand(object : CommandExecutor {
-            override fun execute(player: Player, args: Array<out String>): String {
-                userMap[player.uniqueId]!!.econ += 1
-                return ""
-            }
-        }, "ecogive", "eg")
     }
 
     override fun onDisable() {
-
+        Bukkit.getOnlinePlayers().forEach {
+            fileManager.onWrite(getUser(it).toString().toByteArray())
+        }
     }
 
     private fun createConfig() {
