@@ -4,5 +4,7 @@ import java.util.UUID
 
 data class User(
     val uuid: UUID,
-    val econ: Int
-)
+    var econ: Int
+) {
+    override fun toString() = "$uuid:$econ"
+}

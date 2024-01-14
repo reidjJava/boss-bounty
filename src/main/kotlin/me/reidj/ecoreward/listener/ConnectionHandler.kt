@@ -12,12 +12,24 @@ class ConnectionHandler : Listener {
     @EventHandler
     fun PlayerJoinEvent.handle() {
         val playerId = player.uniqueId
-
-        app.userMap[playerId] = User(playerId, 0)
+        val user = app.fileManager.onRead().inputStream().use { inputStream ->
+            inputStream.bufferedReader().use { reader ->
+                reader.readLines()
+                    .map { it.split(":") }
+                    .firstOrNull { it.isNotEmpty() && it[0] == playerId.toString() }
+                    ?.let { User(playerId, it.getOrNull(1)?.toInt() ?: 0) }
+                    ?: User(playerId, 0)
+            }
+        }
+        app.userMap[playerId] = user
     }
 
     @EventHandler
     fun PlayerQuitEvent.handle() {
-        app.userMap.remove(player.uniqueId)
+        val playerId = player.uniqueId
+        val userMap = app.userMap
+
+        app.fileManager.onWrite(userMap[playerId].toString().toByteArray())
+        userMap.remove(playerId)
     }
 }
