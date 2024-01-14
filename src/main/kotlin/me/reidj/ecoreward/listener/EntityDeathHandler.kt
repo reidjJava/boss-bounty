@@ -1,6 +1,7 @@
 package me.reidj.ecoreward.listener
 
 import me.reidj.ecoreward.app
+import me.reidj.pluginhelper.config.MessageConfigurationManager
 import net.minecraft.nbt.NBTTagCompound
 import noppes.npcs.EntityNPCInterface
 import noppes.npcs.NewFunction.cnpcs.event.npc.NPCDeathEvent
@@ -13,6 +14,9 @@ import org.bukkit.event.entity.EntityDeathEvent
 
 class EntityDeathHandler : Listener {
 
+    private val econ = app.config.getInt("econAmount")
+    private val playerNotification = MessageConfigurationManager.find("playerNotification")
+
     @EventHandler
     fun EntityDeathEvent.handle() {
         if (entity is LivingEntity) {
@@ -21,7 +25,10 @@ class EntityDeathHandler : Listener {
             val wikiClones = WikiController.getWikiClones() as List<NBTTagCompound>
 
             if (wikiClones.any { it.func_74779_i("Name") == npc.display.name }) {
-                app.getUser(killer)?.let { it.econ += 1 }
+                app.getUser(killer)?.let {
+                    it.econ += econ
+                    killer.sendMessage(playerNotification)
+                }
             }
         }
     }

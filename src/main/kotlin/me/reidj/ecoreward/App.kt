@@ -7,6 +7,7 @@ import me.reidj.npcspawner.manager.FileManager
 import me.reidj.pluginhelper.PluginHelperAPI
 import me.reidj.pluginhelper.command.CommandExecutor
 import me.reidj.pluginhelper.command.CommandManager
+import me.reidj.pluginhelper.config.MessageConfigurationManager
 import me.reidj.pluginhelper.plugin
 import org.bukkit.entity.Player
 import org.bukkit.plugin.java.JavaPlugin
@@ -25,6 +26,8 @@ class App : JavaPlugin() {
         plugin = this
 
         createConfig()
+
+        MessageConfigurationManager.message("messages")
 
         fileManager = FileManager()
 
