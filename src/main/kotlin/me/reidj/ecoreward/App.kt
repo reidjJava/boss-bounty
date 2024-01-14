@@ -51,4 +51,8 @@ class App : JavaPlugin() {
         config.options().copyDefaults(true)
         saveDefaultConfig()
     }
+
+    fun getUser(playerId: UUID) = userMap[playerId]
+
+    fun getUser(player: Player) = getUser(player.uniqueId)
 }

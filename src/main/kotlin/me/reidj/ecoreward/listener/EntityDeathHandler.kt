@@ -21,7 +21,7 @@ class EntityDeathHandler : Listener {
             val wikiClones = WikiController.getWikiClones() as List<NBTTagCompound>
 
             if (wikiClones.any { it.func_74779_i("Name") == npc.display.name }) {
-                killer.sendMessage("123")
+                app.getUser(killer)?.let { it.econ += 1 }
             }
         }
     }
