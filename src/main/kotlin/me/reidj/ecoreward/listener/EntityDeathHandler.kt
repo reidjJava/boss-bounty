@@ -1,5 +1,6 @@
 package me.reidj.ecoreward.listener
 
+import me.reidj.ecoreward.app
 import net.minecraft.nbt.NBTTagCompound
 import noppes.npcs.EntityNPCInterface
 import noppes.npcs.NewFunction.cnpcs.event.npc.NPCDeathEvent
