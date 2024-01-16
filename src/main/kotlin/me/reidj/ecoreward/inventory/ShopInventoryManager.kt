@@ -5,16 +5,16 @@ import org.bukkit.Bukkit
 import org.bukkit.inventory.Inventory
 import org.bukkit.inventory.ItemStack
 
-class CustomInventoryManager {
+class ShopInventoryManager {
 
-    val inventory: Inventory
+    val shopInventory: Inventory
     val inventoryMap = hashMapOf<Int, Pair<String, Int>>()
 
     private val menuSize = app.config.getInt("menuSize")
     private val menuTitle = app.config.getString("menuTitle")
 
     init {
-        inventory = Bukkit.createInventory(null, menuSize, menuTitle)
+        shopInventory = Bukkit.createInventory(null, menuSize, menuTitle)
 
         val configurationSection = app.config.getConfigurationSection("fillingItems")
         configurationSection.getKeys(false).forEach {
@@ -35,7 +35,7 @@ class CustomInventoryManager {
 
             inventoryMap.putIfAbsent(position, command to price)
 
-            inventory.setItem(position, itemStack)
+            shopInventory.setItem(position, itemStack)
         }
     }
 }

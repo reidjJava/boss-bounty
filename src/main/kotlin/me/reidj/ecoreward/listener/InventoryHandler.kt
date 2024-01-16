@@ -14,9 +14,9 @@ class InventoryHandler : Listener {
     @EventHandler
     fun InventoryClickEvent.handle() {
         val player = whoClicked as Player
-        val customInventoryManager = app.customInventoryManager
+        val customInventoryManager = app.shopInventoryManager
 
-        if (customInventoryManager.inventory.name != inventory.name) return
+        if (customInventoryManager.shopInventory.name != inventory.name) return
 
         isCancelled = action == InventoryAction.COLLECT_TO_CURSOR || action == InventoryAction.MOVE_TO_OTHER_INVENTORY
 

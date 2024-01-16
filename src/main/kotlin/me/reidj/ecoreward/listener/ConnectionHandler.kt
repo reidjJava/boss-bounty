@@ -26,11 +26,6 @@ class ConnectionHandler : Listener {
     }
 
     @EventHandler
-    fun PlayerInteractEvent.handle() {
-        player.openInventory(app.customInventoryManager.inventory)
-    }
-
-    @EventHandler
     fun PlayerQuitEvent.handle() {
         val playerId = player.uniqueId
         val userMap = app.userMap

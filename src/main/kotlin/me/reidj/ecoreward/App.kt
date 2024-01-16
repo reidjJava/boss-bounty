@@ -1,8 +1,10 @@
 package me.reidj.ecoreward
 
-import me.reidj.ecoreward.inventory.CustomInventoryManager
+import me.reidj.ecoreward.command.GiveEconCommand
+import me.reidj.ecoreward.inventory.ShopInventoryManager
 import me.reidj.ecoreward.listener.ConnectionHandler
 import me.reidj.ecoreward.listener.EntityDeathHandler
+import me.reidj.ecoreward.listener.InteractHandler
 import me.reidj.ecoreward.listener.InventoryHandler
 import me.reidj.ecoreward.user.User
 import me.reidj.npcspawner.manager.FileManager
@@ -21,7 +23,7 @@ class App : JavaPlugin() {
     val userMap: HashMap<UUID, User> = hashMapOf()
 
     lateinit var fileManager: FileManager
-    lateinit var customInventoryManager: CustomInventoryManager
+    lateinit var shopInventoryManager: ShopInventoryManager
 
     override fun onEnable() {
         app = this
@@ -32,14 +34,17 @@ class App : JavaPlugin() {
         MessageConfigurationManager.message("messages")
 
         fileManager = FileManager()
-        customInventoryManager = CustomInventoryManager()
+        shopInventoryManager = ShopInventoryManager()
+
+        GiveEconCommand()
 
         fileManager.createFileByPath("${dataFolder}/storage.yml")
 
         PluginHelperAPI.events(
             EntityDeathHandler(),
             ConnectionHandler(),
-            InventoryHandler()
+            InventoryHandler(),
+            InteractHandler()
         )
     }
 

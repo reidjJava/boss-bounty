@@ -1,0 +1,21 @@
+package me.reidj.ecoreward.listener
+
+import me.reidj.ecoreward.app
+import me.reidj.pluginhelper.PluginHelperAPI
+import org.bukkit.event.EventHandler
+import org.bukkit.event.Listener
+import org.bukkit.event.player.PlayerInteractEntityEvent
+
+class InteractHandler : Listener {
+
+    private val targetNpcName = app.config.getString("targetNpcName")
+
+    @EventHandler
+    fun PlayerInteractEntityEvent.handle() {
+        val npc = PluginHelperAPI.getNPCFromEntity(rightClicked) ?: return
+
+        if (npc.display.name == targetNpcName) {
+            player.openInventory(app.shopInventoryManager.shopInventory)
+        }
+    }
+}
