@@ -8,6 +8,7 @@ import org.bukkit.inventory.ItemStack
 class CustomInventoryManager {
 
     val inventory: Inventory
+    val inventoryMap = hashMapOf<Int, Pair<String, Int>>()
 
     private val menuSize = app.config.getInt("menuSize")
     private val menuTitle = app.config.getString("menuTitle")
@@ -22,13 +23,17 @@ class CustomInventoryManager {
             val price = configurationSection.getInt("$it.price")
             val position = configurationSection.getInt("$it.position")
             val title = configurationSection.getString("$it.title")
+            val command = configurationSection.getString("$it.command")
             val lore = configurationSection.getStringList("$it.lore")
             val itemStack = ItemStack(id, amount)
 
             itemStack.itemMeta = itemStack.itemMeta.also { meta ->
                 meta.displayName = title
-                meta.lore = lore
+                if (lore.isNotEmpty())
+                    meta.lore = lore
             }
+
+            inventoryMap.putIfAbsent(position, command to price)
 
             inventory.setItem(position, itemStack)
         }

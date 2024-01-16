@@ -1,8 +1,8 @@
 package me.reidj.ecoreward.listener
 
 import me.reidj.ecoreward.app
+import me.reidj.pluginhelper.config.MessageConfigurationManager
 import org.bukkit.Bukkit
-import org.bukkit.craftbukkit.v1_6_R3.command.CraftConsoleCommandSender
 import org.bukkit.entity.Player
 import org.bukkit.event.EventHandler
 import org.bukkit.event.Listener
@@ -14,8 +14,9 @@ class InventoryHandler : Listener {
     @EventHandler
     fun InventoryClickEvent.handle() {
         val player = whoClicked as Player
+        val customInventoryManager = app.customInventoryManager
 
-        if (app.customInventoryManager.inventory.name != inventory.name) return
+        if (customInventoryManager.inventory.name != inventory.name) return
 
         isCancelled = action == InventoryAction.COLLECT_TO_CURSOR || action == InventoryAction.MOVE_TO_OTHER_INVENTORY
 
@@ -28,6 +29,32 @@ class InventoryHandler : Listener {
 
         if (row < 0 || column < 0) return
 
+        val user = app.getUser(player) ?: return
 
+        customInventoryManager.inventoryMap.forEach { (slot, pair) ->
+            val command = pair.first
+            val price = pair.second
+
+            if (this.slot != slot) return@forEach
+
+            if (command.isEmpty()) {
+                player.closeInventory()
+                return@forEach
+            }
+
+            if (user.econ >= price) {
+                user.econ -= price
+                Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command)
+                player.sendMessage(
+                    MessageConfigurationManager.modify(
+                        "purchaseCompleted",
+                        currentItem.itemMeta.displayName
+                    )
+                )
+            } else {
+                player.closeInventory()
+                player.sendMessage(MessageConfigurationManager.find("enoughMoney"))
+            }
+        }
     }
 }

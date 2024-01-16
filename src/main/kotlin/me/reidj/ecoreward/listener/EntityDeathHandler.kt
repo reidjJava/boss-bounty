@@ -16,7 +16,6 @@ import org.bukkit.event.entity.EntityDeathEvent
 class EntityDeathHandler : Listener {
 
     private val econ = app.config.getInt("econAmount")
-    private val playerNotification = MessageConfigurationManager.find("playerNotification")
 
     @EventHandler
     fun EntityDeathEvent.handle() {
@@ -27,7 +26,7 @@ class EntityDeathHandler : Listener {
         if (wikiClones.any { it.func_74779_i("Name") == npc.display.name }) {
             app.getUser(killer)?.let {
                 it.econ += econ
-                killer.sendMessage(playerNotification)
+                killer.sendMessage(MessageConfigurationManager.modify("playerNotification", econ, it.econ))
             }
         }
     }
