@@ -4,6 +4,7 @@ import me.reidj.ecoreward.app
 import me.reidj.ecoreward.user.User
 import org.bukkit.event.EventHandler
 import org.bukkit.event.Listener
+import org.bukkit.event.player.PlayerInteractEvent
 import org.bukkit.event.player.PlayerJoinEvent
 import org.bukkit.event.player.PlayerQuitEvent
 
@@ -22,6 +23,11 @@ class ConnectionHandler : Listener {
             }
         }
         app.userMap[playerId] = user
+    }
+
+    @EventHandler
+    fun PlayerInteractEvent.handle() {
+        player.openInventory(app.customInventoryManager.inventory)
     }
 
     @EventHandler
