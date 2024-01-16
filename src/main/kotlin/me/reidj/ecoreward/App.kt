@@ -3,6 +3,7 @@ package me.reidj.ecoreward
 import me.reidj.ecoreward.inventory.CustomInventoryManager
 import me.reidj.ecoreward.listener.ConnectionHandler
 import me.reidj.ecoreward.listener.EntityDeathHandler
+import me.reidj.ecoreward.listener.InventoryHandler
 import me.reidj.ecoreward.user.User
 import me.reidj.npcspawner.manager.FileManager
 import me.reidj.pluginhelper.PluginHelperAPI
@@ -37,7 +38,8 @@ class App : JavaPlugin() {
 
         PluginHelperAPI.events(
             EntityDeathHandler(),
-            ConnectionHandler()
+            ConnectionHandler(),
+            InventoryHandler()
         )
     }
 

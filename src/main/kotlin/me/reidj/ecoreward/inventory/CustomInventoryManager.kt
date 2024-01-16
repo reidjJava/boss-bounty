@@ -7,7 +7,7 @@ import org.bukkit.inventory.ItemStack
 
 class CustomInventoryManager {
 
-    lateinit var inventory: Inventory
+    val inventory: Inventory
 
     private val menuSize = app.config.getInt("menuSize")
     private val menuTitle = app.config.getString("menuTitle")
