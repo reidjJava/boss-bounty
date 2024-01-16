@@ -2,6 +2,7 @@ package me.reidj.ecoreward.listener
 
 import me.reidj.ecoreward.app
 import me.reidj.pluginhelper.PluginHelperAPI
+import org.bukkit.GameMode
 import org.bukkit.event.EventHandler
 import org.bukkit.event.Listener
 import org.bukkit.event.player.PlayerInteractEntityEvent
@@ -14,7 +15,7 @@ class InteractHandler : Listener {
     fun PlayerInteractEntityEvent.handle() {
         val npc = PluginHelperAPI.getNPCFromEntity(rightClicked) ?: return
 
-        if (npc.display.name == targetNpcName) {
+        if (player.gameMode == GameMode.SURVIVAL && npc.display.name == targetNpcName) {
             player.openInventory(app.shopInventoryManager.shopInventory)
         }
     }
