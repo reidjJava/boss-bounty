@@ -4,11 +4,7 @@ import me.reidj.ecoreward.app
 import me.reidj.pluginhelper.PluginHelperAPI
 import me.reidj.pluginhelper.config.MessageConfigurationManager
 import net.minecraft.nbt.NBTTagCompound
-import noppes.npcs.EntityNPCInterface
-import noppes.npcs.NewFunction.cnpcs.event.npc.NPCDeathEvent
 import noppes.npcs.info.WikiController
-import org.bukkit.craftbukkit.v1_6_R3.entity.CraftLivingEntity
-import org.bukkit.entity.LivingEntity
 import org.bukkit.event.EventHandler
 import org.bukkit.event.Listener
 import org.bukkit.event.entity.EntityDeathEvent

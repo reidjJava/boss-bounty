@@ -1,4 +1,4 @@
-package me.reidj.npcspawner.manager
+package me.reidj.ecoreward.manager
 
 import java.io.File
 import java.io.IOException

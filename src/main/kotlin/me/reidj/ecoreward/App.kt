@@ -7,7 +7,7 @@ import me.reidj.ecoreward.listener.EntityDeathHandler
 import me.reidj.ecoreward.listener.InteractHandler
 import me.reidj.ecoreward.listener.InventoryHandler
 import me.reidj.ecoreward.user.User
-import me.reidj.npcspawner.manager.FileManager
+import me.reidj.ecoreward.manager.FileManager
 import me.reidj.pluginhelper.PluginHelperAPI
 import me.reidj.pluginhelper.config.MessageConfigurationManager
 import me.reidj.pluginhelper.plugin
