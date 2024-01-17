@@ -30,7 +30,7 @@ class ConnectionHandler : Listener {
         val playerId = player.uniqueId
         val userMap = app.userMap
 
-        app.fileManager.onWrite(app.getUser(player).toString().toByteArray())
+        app.fileManager.onWrite("$playerId:${app.getUser(playerId)?.econ}".toByteArray())
         userMap.remove(playerId)
     }
 }
