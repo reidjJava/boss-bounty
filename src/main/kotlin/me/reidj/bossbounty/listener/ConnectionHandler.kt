@@ -1,7 +1,7 @@
-package me.reidj.ecoreward.listener
+package me.reidj.bossbounty.listener
 
-import me.reidj.ecoreward.app
-import me.reidj.ecoreward.user.User
+import me.reidj.bossbounty.app
+import me.reidj.bossbounty.user.User
 import org.bukkit.event.EventHandler
 import org.bukkit.event.Listener
 import org.bukkit.event.player.PlayerJoinEvent
@@ -29,7 +29,7 @@ class ConnectionHandler : Listener {
         val playerId = player.uniqueId
         val userMap = app.userMap
 
-        app.fileManager.onWrite("$playerId:${app.getUser(playerId)?.econ}".toByteArray())
+        app.fileManager.onWrite("$playerId:${app.getUser(playerId)?.reward}".toByteArray())
         userMap.remove(playerId)
     }
 }

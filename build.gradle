@@ -19,7 +19,7 @@ dependencies {
 
 afterEvaluate {
     jar {
-        archiveBaseName.set 'EcoRewardsBoss'
+        archiveBaseName.set 'BossBounty'
         from configurations.runtimeClasspath.collect { it.directory ? it : zipTree(it) }
         duplicatesStrategy DuplicatesStrategy.EXCLUDE
     }

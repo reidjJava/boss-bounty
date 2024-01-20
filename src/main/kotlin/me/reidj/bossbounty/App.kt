@@ -1,13 +1,14 @@
-package me.reidj.ecoreward
+package me.reidj.bossbounty
 
-import me.reidj.ecoreward.command.GiveEconCommand
-import me.reidj.ecoreward.inventory.ShopInventoryManager
-import me.reidj.ecoreward.listener.ConnectionHandler
-import me.reidj.ecoreward.listener.EntityDeathHandler
-import me.reidj.ecoreward.listener.InteractHandler
-import me.reidj.ecoreward.listener.InventoryHandler
-import me.reidj.ecoreward.user.User
-import me.reidj.ecoreward.manager.FileManager
+import me.reidj.bossbounty.command.impl.ConfigReloadCommand
+import me.reidj.bossbounty.command.impl.GiveRewardCommand
+import me.reidj.bossbounty.inventory.ShopInventoryManager
+import me.reidj.bossbounty.listener.ConnectionHandler
+import me.reidj.bossbounty.listener.EntityDeathHandler
+import me.reidj.bossbounty.listener.InteractHandler
+import me.reidj.bossbounty.listener.InventoryHandler
+import me.reidj.bossbounty.user.User
+import me.reidj.bossbounty.manager.FileManager
 import me.reidj.pluginhelper.PluginHelperAPI
 import me.reidj.pluginhelper.config.MessageConfigurationManager
 import me.reidj.pluginhelper.plugin
@@ -34,9 +35,7 @@ class App : JavaPlugin() {
         MessageConfigurationManager.message("messages")
 
         fileManager = FileManager()
-        shopInventoryManager = ShopInventoryManager()
-
-        GiveEconCommand()
+        shopInventoryManager = ShopInventoryManager().apply { createInventory() }
 
         fileManager.createFileByPath("${dataFolder}/storage.yml")
 
@@ -46,6 +45,11 @@ class App : JavaPlugin() {
             InventoryHandler(),
             InteractHandler()
         )
+
+        listOf(
+            GiveRewardCommand(),
+            ConfigReloadCommand()
+        ).forEach { it.registerAttributeCommand() }
     }
 
     override fun onDisable() {

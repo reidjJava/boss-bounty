@@ -1,4 +1,4 @@
-package me.reidj.ecoreward.manager
+package me.reidj.bossbounty.manager
 
 import java.io.File
 import java.io.IOException

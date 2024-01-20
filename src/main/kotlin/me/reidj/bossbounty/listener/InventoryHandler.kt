@@ -1,6 +1,6 @@
-package me.reidj.ecoreward.listener
+package me.reidj.bossbounty.listener
 
-import me.reidj.ecoreward.app
+import me.reidj.bossbounty.app
 import me.reidj.pluginhelper.config.MessageConfigurationManager
 import org.bukkit.Bukkit
 import org.bukkit.entity.Player
@@ -42,9 +42,9 @@ class InventoryHandler : Listener {
                 return@forEach
             }
 
-            if (user.econ >= price) {
-                user.econ -= price
-                Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command)
+            if (user.reward >= price) {
+                user.reward -= price
+                Bukkit.dispatchCommand(Bukkit.getConsoleSender(), String.format(command, player.name))
                 player.sendMessage(
                     MessageConfigurationManager.modify(
                         "purchaseCompleted",

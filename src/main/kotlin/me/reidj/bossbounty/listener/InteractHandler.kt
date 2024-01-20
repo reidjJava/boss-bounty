@@ -1,6 +1,6 @@
-package me.reidj.ecoreward.listener
+package me.reidj.bossbounty.listener
 
-import me.reidj.ecoreward.app
+import me.reidj.bossbounty.app
 import me.reidj.pluginhelper.PluginHelperAPI
 import org.bukkit.GameMode
 import org.bukkit.event.EventHandler

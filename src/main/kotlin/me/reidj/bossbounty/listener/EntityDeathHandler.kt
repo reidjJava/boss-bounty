@@ -1,6 +1,6 @@
-package me.reidj.ecoreward.listener
+package me.reidj.bossbounty.listener
 
-import me.reidj.ecoreward.app
+import me.reidj.bossbounty.app
 import me.reidj.pluginhelper.PluginHelperAPI
 import me.reidj.pluginhelper.config.MessageConfigurationManager
 import net.minecraft.nbt.NBTTagCompound
@@ -21,8 +21,8 @@ class EntityDeathHandler : Listener {
 
         if (wikiClones.any { it.func_74779_i("Name") == npc.display.name }) {
             app.getUser(killer)?.let {
-                it.econ += econ
-                killer.sendMessage(MessageConfigurationManager.modify("playerNotification", econ, it.econ))
+                it.reward += econ
+                killer.sendMessage(MessageConfigurationManager.modify("playerNotification", econ, it.reward))
             }
         }
     }

@@ -1,19 +1,19 @@
-package me.reidj.ecoreward.inventory
+package me.reidj.bossbounty.inventory
 
-import me.reidj.ecoreward.app
+import me.reidj.bossbounty.app
 import org.bukkit.Bukkit
 import org.bukkit.inventory.Inventory
 import org.bukkit.inventory.ItemStack
 
 class ShopInventoryManager {
 
-    val shopInventory: Inventory
+    lateinit var shopInventory: Inventory
     val inventoryMap = hashMapOf<Int, Pair<String, Int>>()
 
     private val menuSize = app.config.getInt("menuSize")
     private val menuTitle = app.config.getString("menuTitle")
 
-    init {
+    fun createInventory() {
         shopInventory = Bukkit.createInventory(null, menuSize, menuTitle)
 
         val configurationSection = app.config.getConfigurationSection("fillingItems")
