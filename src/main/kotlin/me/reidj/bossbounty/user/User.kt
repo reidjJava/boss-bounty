@@ -5,5 +5,4 @@ import java.util.UUID
 data class User(
     val uuid: UUID,
     var reward: Int
-) {
-}
+)

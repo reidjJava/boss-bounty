@@ -14,7 +14,7 @@ tasks.withType(JavaCompile).configureEach {
 
 dependencies {
     compileOnly fileTree(dir: 'libs', include: ['*.jar'])
-    implementation files('libs/RPGPluginHelperAPI.jar')
+    implementation files('libs/HikariAPI.jar')
 }
 
 afterEvaluate {

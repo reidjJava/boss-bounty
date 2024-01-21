@@ -9,9 +9,9 @@ import me.reidj.bossbounty.listener.InteractHandler
 import me.reidj.bossbounty.listener.InventoryHandler
 import me.reidj.bossbounty.user.User
 import me.reidj.bossbounty.manager.FileManager
-import me.reidj.pluginhelper.PluginHelperAPI
-import me.reidj.pluginhelper.config.MessageConfigurationManager
-import me.reidj.pluginhelper.plugin
+import me.reidj.hikari.HikariAPI
+import me.reidj.hikari.config.MessageConfigurationManager
+import me.reidj.hikari.plugin
 import org.bukkit.Bukkit
 import org.bukkit.entity.Player
 import org.bukkit.plugin.java.JavaPlugin
@@ -39,7 +39,7 @@ class App : JavaPlugin() {
 
         fileManager.createFileByPath("${dataFolder}/storage.yml")
 
-        PluginHelperAPI.events(
+        HikariAPI.events(
             EntityDeathHandler(),
             ConnectionHandler(),
             InventoryHandler(),

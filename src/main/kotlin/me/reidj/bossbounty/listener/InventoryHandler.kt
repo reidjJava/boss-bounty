@@ -1,7 +1,7 @@
 package me.reidj.bossbounty.listener
 
 import me.reidj.bossbounty.app
-import me.reidj.pluginhelper.config.MessageConfigurationManager
+import me.reidj.hikari.config.MessageConfigurationManager
 import org.bukkit.Bukkit
 import org.bukkit.entity.Player
 import org.bukkit.event.EventHandler
